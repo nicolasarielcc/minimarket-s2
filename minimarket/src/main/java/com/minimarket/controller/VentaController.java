@@ -30,4 +30,24 @@ public class VentaController {
     public Venta guardarVenta(@RequestBody Venta venta) {
         return ventaService.save(venta);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Venta> actualizarVenta(@PathVariable Long id, @RequestBody Venta venta) {
+        Venta existente = ventaService.findById(id);
+        if (existente != null) {
+            venta.setId(id);
+            return ResponseEntity.ok(ventaService.save(venta));
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarVenta(@PathVariable Long id) {
+        Venta venta = ventaService.findById(id);
+        if (venta != null) {
+            ventaService.deleteById(id);
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

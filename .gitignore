@@ -1,0 +1,18 @@
+__MACOSX/
+*.pdf
+
+### VS Code ###
+.vscode/
+
+### IA / AI Tools ###
+.cursor/
+.claude/
+.windsurf/
+.windsurfrules
+.github/copilot/
+.continue/
+.copilot/
+.aider/
+ai-rules/
+ai-settings/
+.grok/

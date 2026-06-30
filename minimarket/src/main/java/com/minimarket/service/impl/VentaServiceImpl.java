@@ -30,6 +30,11 @@ public class VentaServiceImpl implements VentaService {
     }
 
     @Override
+    public void deleteById(Long id) {
+        ventaRepository.deleteById(id);
+    }
+
+    @Override
     public List<Venta> findByUsuarioId(Long usuarioId) {
         return ventaRepository.findByUsuarioId(usuarioId);
     }
